@@ -1,0 +1,108 @@
+.abrir-modal {
+    background-color: rgba(0, 0, 0, 0.7);
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+}
+
+.animacion {
+    animation-duration: 2s;
+    animation-fill-mode: both;
+    -webkit-animation-duration: 2s;
+    -webkit-animation-fill-mode: both;
+}
+
+.fadeIn {
+    animation-name: fadeIn;
+    -webkit-animation-name: fadeIn;
+}
+
+/* Estilo para desplazar el contenido principal */
+.main-content {
+    transition: 0.5s;
+    margin-left: 0%;
+}
+
+.main-contentNavbar {
+    transition: 0.5s;
+    margin-left: 0%;
+}
+
+.main-content.shifted {
+    margin-left: 300px;
+    width: calc(100% - 300px);
+    transition: 0.5s;
+    /* Reducir el ancho para ajustarse al espacio disponible */
+}
+
+.main-contentNavbar.shifted {
+    margin-left: 300px;
+}
+
+
+.container {
+    margin-top: 100px;
+    margin-left: 450px;
+    min-width: 1000px;
+    white-space: nowrap;
+}
+
+.footer {
+    position: absolute;
+    width: 100%;
+    bottom: 0;
+    left: 0;
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+@-webkit-keyframes fadeIn {
+    0% {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .main-content {
+        transition: 0.5s;
+        margin-left: 0%;
+        width: 100%;
+    }
+
+    .main-contentNavbar {
+        transition: 0.5s;
+        margin-left: 0%;
+    }
+
+    .main-content.shifted {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .main-contentNavbar.shifted {
+        margin-left: 0;
+    }
+
+    .footer {
+        position: fixed !important;
+        width: 100%;
+        bottom: 0;
+        left: 0;
+    }
+}

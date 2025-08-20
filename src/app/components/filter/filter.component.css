@@ -1,0 +1,26 @@
+.w-filter {
+    width: 30%;
+}
+
+/* Estilo base para el contenedor colapsable */
+.filter-container {
+    position: relative;
+    height: 0;
+    overflow: hidden;
+    transition: height 0.5s ease;
+    /* Transición suave de altura */
+}
+
+/* Estilo cuando el contenedor está visible */
+.filter-container.show {
+    height: auto;
+    /* Permite que el contenido determine la altura */
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .w-filter {
+        width: 100%;
+        margin-bottom: 3%;
+    }
+}

@@ -1,0 +1,19 @@
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+        <a [routerLink]="['/login']" class="navbar-brand">Carver</a>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNavAuth">
+            <span class="nav-item text-primary mx-3">
+                <a [routerLink]="['/login']" class="nav-link btn">Inicia Sesión</a>
+            </span>
+            <span class="nav-item text-primary mx-3">
+
+                <a [routerLink]="['/signup']" class="nav-link btn">Regístrate</a>
+            </span>
+        </div>
+    </div>
+</nav>
+
+<div>
+
+    <router-outlet></router-outlet>
+</div>

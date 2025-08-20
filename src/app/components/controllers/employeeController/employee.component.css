@@ -1,0 +1,17 @@
+
+.title-container {
+    padding-top: 2rem;
+    display: flex;
+    align-items: center; /* Alinea el ícono y el texto verticalmente */
+    gap: 10px; /* Espacio entre el ícono y el texto */
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.side-navbar-icon{
+    margin-top: -7px;
+}
+
+table{
+    min-width: 50rem;
+}

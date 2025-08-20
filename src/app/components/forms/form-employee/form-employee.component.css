@@ -1,0 +1,23 @@
+.card{
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+    width: 40rem;
+    justify-self: center;
+    height: 45rem;
+}
+
+.card-body{
+    height: 31rem;
+    justify-items: center;
+}
+
+
+.card-tittle{
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+.btnAlign{
+    margin-top: 2rem;
+    justify-self: center;
+}

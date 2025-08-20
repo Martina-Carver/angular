@@ -1,0 +1,24 @@
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <app-employee [employees]="employees" [sortOrder]="sortOrder"></app-employee>
+        </div>
+    </div>
+</div>
+
+<div>
+    <paginator [paginator]="paginator" [url]="'/employees/page'"></paginator>
+</div>
+
+@if(isOpen){
+    <div class="abrir-modal">
+
+        <app-form-employee [projects]="projects" [employee]="employeeSelected"></app-form-employee>
+    </div>
+    
+}
+
+
+
+

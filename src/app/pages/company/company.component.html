@@ -1,0 +1,111 @@
+<h3>
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-buildings"
+        viewBox="0 0 16 16">
+        <path
+            d="M14.763.075A.5.5 0 0 1 15 .5v15a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5V14h-1v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V10a.5.5 0 0 1 .342-.474L6 7.64V4.5a.5.5 0 0 1 .276-.447l8-4a.5.5 0 0 1 .487.022M6 8.694 1 10.36V15h5zM7 15h2v-1.5a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 .5.5V15h2V1.309l-7 3.5z" />
+        <path
+            d="M2 11h1v1H2zm2 0h1v1H4zm-2 2h1v1H2zm2 0h1v1H4zm4-4h1v1H8zm2 0h1v1h-1zm-2 2h1v1H8zm2 0h1v1h-1zm2-2h1v1h-1zm0 2h1v1h-1zM8 7h1v1H8zm2 0h1v1h-1zm2 0h1v1h-1zM8 5h1v1H8zm2 0h1v1h-1zm2 0h1v1h-1zm0-2h1v1h-1z" />
+    </svg>
+    {{title}}
+</h3>
+
+<button class="btn btn-primary my-3" [routerLink]="['/companies/create']">Registrar empresa</button>
+
+@if (companies.length == 0) {
+<div class="alert alert-warning">No hay registros en el sistema!</div>
+} @else {
+<table class="table table-hover table-striped text-center">
+    <thead class="table-dark">
+        <tr>
+            <th>
+                <input type="checkbox" id="selectAll" >
+            </th>
+            <th>Logo </th>
+            <th>Nombre
+                @if(sortOrder['name']){
+                    
+                    <button class="btn-primary text-white bg-transparent border-0" ><i class="bi bi-sort-alpha-up-alt"></i></button>
+                }@else{
+
+                    <button class="btn-primary text-white bg-transparent border-0" ><i class="bi bi-sort-alpha-down"></i></button>
+                }
+            </th>
+            <th>Tipo
+                @if(sortOrder['type']){
+                    
+                    <button class="btn-primary text-white bg-transparent border-0" ><i class="bi bi-sort-alpha-up-alt"></i></button>
+                }@else{
+
+                    <button class="btn-primary text-white bg-transparent border-0" ><i class="bi bi-sort-alpha-down"></i></button>
+                }
+            </th>
+            <th>Dirección</th>
+            <th id="edit">
+                <span style="margin-right: 7%; vertical-align: middle; ">Edit</span><button id="trash"
+                    class="btn btn-outline-danger btn-sm mx-2" >
+
+                    <svg width="16" height="16" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16">
+                        <path
+                            d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z">
+                        </path>
+                        <path
+                            d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z">
+                        </path>
+                    </svg>
+                </button>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (company of companies; track $index) {
+        <tr>
+            <td>
+                <input type="checkbox" id="{{$index}}" name="checkbox{{$index}}" style="vertical-align: middle;">
+
+            </td>
+            <td>
+                @if (company.imageUrl == null) {
+                <img src="/assets/img/logo.png" alt="Logo por defecto" width="30" height="30"> No hay imagen
+                } @else {
+                <img [src]="company.imageUrl" alt="Logo de {{company.name}}"
+                    [ngStyle]="{'width.px': 30, 'height.px': 30}">
+                }
+            </td>
+            <td> {{company.name}} </td>
+            <td> {{company.type}} </td>
+            <td>
+                {{ company.address.street }},
+                {{ company.address.state }},
+                {{ company.address.city }},
+                {{ company.address.country }},
+                {{ company.address.postalCode }}
+            </td>
+            <td>
+                <button class="btn btn-outline-info btn-sm mx-2" [routerLink]="['/companies/edit', company.id]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-pencil-square" viewBox="0 0 16 16">
+                        <path
+                            d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z" />
+                        <path fill-rule="evenodd"
+                            d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z" />
+                    </svg>
+                </button>
+
+                <button class="btn btn-outline-danger btn-sm mx-2" (click)="onRemoveCompany(company.id)">
+                    <svg width="16" height="16" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16">
+                        <path
+                            d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z">
+                        </path>
+                        <path
+                            d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z">
+                        </path>
+                    </svg>
+                </button>
+
+            </td>
+        </tr>
+        }
+    </tbody>
+</table>
+}
+<paginator [paginator]="paginator" [url]="'/companies/page'" />

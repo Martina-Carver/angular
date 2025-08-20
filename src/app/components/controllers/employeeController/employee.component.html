@@ -1,0 +1,101 @@
+<div class="title-container">
+    <i class="fa-solid fa-users side-navbar-icon"></i> 
+    <h3>Lista de empleados</h3>
+</div>
+
+<table class="table table-hover table-striped text-center">
+    <thead class="table-dark">
+        <tr>
+            <th>
+                <input type="checkbox" id="selectAll" [(ngModel)]="selectAll" (change)="toggleSelectAll()"
+                    (click)="hasSelected()">
+
+            </th>
+            <th>Name 
+                @if(sortOrder['name']){
+
+                <button class="btn-primary text-white bg-transparent border-0" (click)="sortEmployeesBy('name')"><i
+                        class="bi bi-sort-alpha-up-alt"></i></button>
+                }@else{
+                    
+                    <button class="btn-primary text-white bg-transparent border-0" (click)="sortEmployeesBy('name')"><i class="bi bi-sort-alpha-down"></i></button>
+                }
+            </th>
+            <th>Lastname
+                @if(sortOrder['lastname']){
+
+                <button class="text-white bg-transparent border-0" (click)="sortEmployeesBy('lastname')"><i
+                        class="bi bi-sort-alpha-up-alt"></i></button>
+                }@else{
+                    
+                    <button class="text-white bg-transparent border-0" (click)="sortEmployeesBy('lastname')"><i class="bi bi-sort-alpha-down"></i></button>
+                }
+            </th>
+            <th>Email
+                @if(sortOrder['email']){
+
+                <button class="text-white bg-transparent border-0" (click)="sortEmployeesBy('email')"><i
+                        class="bi bi-sort-alpha-up-alt"></i></button>
+                }@else{
+                    
+                    <button class="text-white bg-transparent border-0" (click)="sortEmployeesBy('email')"><i class="bi bi-sort-alpha-down"></i></button>
+                }
+            </th>
+            <th>Dni</th>
+            <th>Name Project
+                @if(sortOrder['project']){
+
+                <button class="text-white bg-transparent border-0" (click)="sortEmployeesBy('project')"><i
+                        class="bi bi-sort-alpha-up-alt"></i></button>
+                }@else{
+                    
+                    <button class="text-white bg-transparent border-0" (click)="sortEmployeesBy('project')"><i class="bi bi-sort-alpha-down"></i></button>
+                }
+            </th>
+            <th id="edit" ><span style="margin-right: 7%; vertical-align: middle; ">Edit</span><button id="trash" class="btn btn-outline-danger btn-sm mx-2"
+                [disabled]="isButtonDisabled()"
+                (click)="deleteAllSelected()"
+                >
+
+                <i class="fa-solid fa-trash"></i>
+            </button>          </th>
+            
+           
+        </tr>
+    </thead>
+    <tbody>
+        @for(employee of employees; track $index){
+            <tr>
+                <td>
+                    <input type="checkbox" id="{{$index}}" name="checkbox{{$index}}" [(ngModel)]="employee.isSelected" (click)="hasSelected()" style="vertical-align: middle;">
+                    
+                </td>
+                <td>{{employee.name}}</td>
+                <td>{{employee.lastname}}</td>
+                <td>{{employee.email}}</td>
+                <td>{{employee.dni}}</td>
+                @if(employee.project != undefined){
+                    <td>{{employee.project.name}}</td>
+                }@else{
+                    <td> </td>
+                }
+                
+                <td>
+              
+                    <button class="btn btn-outline-info btn-sm" style="margin-right: 5%;" (click)="onSelectedEmployee(employee)">
+                        <i class="fa-solid fa-pen-to-square"></i>
+
+                </button>
+
+                <button id="trash" class="btn btn-outline-danger btn-sm mx-2" [disabled]="checkSelection(employee)"
+                    (click)="deleteRowSelected(employee)">
+                    <i class="fa-solid fa-trash"></i>
+                </button>     
+                    
+                </td>
+                
+            </tr>
+        }
+
+    </tbody>
+</table>

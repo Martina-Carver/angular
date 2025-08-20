@@ -1,0 +1,197 @@
+@if(employee.id != ""){
+
+  <div class="modal animacion fadeIn" tabindex="-1" style="display: block;">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">{{(employee.id != "") ? "Update Employee" : "Registrar Employee"}}</h5>
+          </div>
+          <div class="modal-body">
+              <form (ngSubmit)="onSubmit(employeeForm)" #employeeForm="ngForm"  >
+                  <div class="row">
+  
+                    <div class="col-6 mb-3">
+                      <label for="name" class="form-label text-left">Name</label>
+                      <input type="text" #name="ngModel" autocomplete="name" class="form-control" id="name" name="name" [(ngModel)]="employee.name" required placeholder="Escribe tu nombre">
+                      @if(name.invalid && (name.dirty || name.touched)){
+                        @if(name.errors!["required"]){
+          
+                          <div class="text-danger">
+                              Nombre requerido
+                          </div>
+                        }
+        
+                      }
+                      
+                  </div>
+                  <div class="col-6 mb-3">
+                      <label for="lastname" class="form-label">Lastname</label>
+                      <input type="text" #lastname="ngModel" autocomplete="family-name" class="form-control" id="lastname" name="lastname" [(ngModel)]="employee.lastname" placeholder="Escribe todos tus apellidos">
+                      @if(lastname.invalid && (lastname.dirty || lastname.touched)){
+                        @if(lastname.errors!["required"]){
+          
+                          <div class="text-danger">
+                            Lastname requerido
+                          </div>
+                        }
+        
+                      }
+                  </div>
+              </div>
+              <div class="mb-3">
+                  <label for="email" class="form-label">Email</label>
+                  <input type="email" #email="ngModel" autocomplete="email" class="form-control" id="email" name="email" [(ngModel)]="employee.email" required placeholder="donpepe@gmail.com">
+                  @if(email.invalid && (email.dirty || email.touched)){
+                    @if(email.errors!["required"]){
+      
+                      <div class="text-danger">
+                          Email requerido
+                      </div>
+                    }
+    
+                  }
+              </div>
+              <div class="mb-3">
+                  <label for="dni" class="form-label">DNI</label>
+                  <input type="dni" #dni="ngModel" class="form-control" id="dni" name="dni" [(ngModel)]="employee.dni" autocomplete="dni" required placeholder="12345678Z">
+                  @if(dni.invalid && (dni.dirty || dni.touched)){
+                    @if(dni.errors!["required"]){
+      
+                      <div class="text-danger">
+                          Dni requerido
+                      </div>
+                    }
+    
+                  }
+              </div>
+              @if(employee.id == ""){
+                <div class="mb-3">
+                  <label for="password" class="form-label">Password</label>
+                  <input type="password" #password="ngModel" class="form-control" id="password" name="password" [(ngModel)]="employee.password" required placeholder="Escribe tu contraseña">
+                  @if(password.invalid && (password.dirty || password.touched)){
+                    @if(password.errors!["required"]){
+      
+                      <div class="text-danger">
+                          Password requerido
+                      </div>
+                    }
+    
+                  }
+              </div>
+              }
+                  <div class="mb-3">
+                   
+                    <label for="project">Project</label>
+                      <select name="project" #project="ngModel" class="form-select" id="project" [(ngModel)]="employee.project" aria-label="Default select example" autocomplete="on">
+  
+                            @if(projects.length > 0){
+                      
+                              @for(project of projects; track $index){
+                                
+                                <option [ngValue]="project" >{{project.name}}</option>
+                                
+                              }
+                            }
+                            @else{
+                              <option value="" selected disabled> No hay proyectos disponibles </option>
+                            }
+                          </select>
+                          
+                       
+                        </div>
+  
+                     
+               
+              
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" (click)="onClose(employeeForm)">Close</button>
+                    <button type="submit" class="btn btn-primary">Save changes</button>
+                  </div>
+              </form>
+              
+          </div>
+        </div>
+      </div>
+    </div>
+
+} @else {
+  <div class="card">
+    <div class="card-header">
+        <h5 class="card-tittle text-center">Sign Up</h5>
+      </div>
+        <div class="card-body">
+          <form (ngSubmit)="onSubmit(employeeForm)" #employeeForm="ngForm"  >
+            <div class="row">
+        
+                <div class="col-6 mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" #name="ngModel" autocomplete="name" class="form-control" id="name" name="name" [(ngModel)]="employee.name" placeholder="Escribe tu nombre">
+            
+                    @if(errors?.name?.length >0){
+                      @for(err of errors.name; track $index){
+
+                        <div class="text-danger"> {{err}} </div>
+                      }
+                    }
+                    
+                </div>
+                <div class="col-6 mb-3">
+                    <label for="lastname" class="form-label">Lastname</label>
+                    <input type="text" #lastname="ngModel" autocomplete="family-name" class="form-control" id="lastname" name="lastname" [(ngModel)]="employee.lastname" placeholder="Escribe tus apellidos">
+                    @if(errors?.lastname?.length >0){
+                      @for(err of errors.lastname; track $index){
+
+                        <div class="text-danger"> {{err}} </div>
+                      }
+                    }
+                </div>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" #email="ngModel" autocomplete="email" class="form-control" id="email" name="email" [(ngModel)]="employee.email" placeholder="donpepe@gmail.com">
+                @if(errors?.email?.length >0){
+                  @for(err of errors.email; track $index){
+
+                    <div class="text-danger"> {{err}} </div>
+                  }
+                }
+            </div>
+            <div class="mb-3">
+                <label for="dni" class="form-label">DNI</label>
+                <input type="dni" #dni="ngModel" class="form-control" id="dni" name="dni" [(ngModel)]="employee.dni" autocomplete="dni" placeholder="12345678Z">
+                @if(errors?.dni?.length >0){
+                  @for(err of errors.dni; track $index){
+
+                    <div class="text-danger"> {{err}} </div>
+                  }
+                }
+            </div>
+            @if(employee.id == ""){
+              <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" #password="ngModel" class="form-control" id="password" name="password" [(ngModel)]="employee.password" placeholder="Escribe tu contraseña">
+                @if(errors?.password?.length >0){
+                  @for(err of errors.password; track $index){
+
+                    <div class="text-danger"> {{err}} </div>
+                  }
+                }
+            </div>
+            }
+
+            <div class="btnAlign">
+
+              <button type="submit" [disabled]="employeeForm.invalid" class="btn btn-primary">Confirmar</button>
+            </div>
+          </form>
+        
+    </div>
+  </div>
+ 
+
+
+ 
+
+  
+
+}

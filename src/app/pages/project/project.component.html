@@ -1,0 +1,57 @@
+<!-- project.component.html -->
+<h1>{{title}}</h1>
+
+@if (projects.length == 0) {
+<div class="alert alert-warning text-center" [routerLink]="['/projects/create']">No hay registros!!!</div>
+}@else {
+
+<filter (filtersChanged)="onFiltersChanged($event)"></filter>
+<!-- @if(){ -->
+<!-- <div class="alert alert-info text-center">No hay resultados que coincidan con los filtros!!!</div> -->
+<!-- }@else { -->
+
+<div class="table-responsive">
+
+    <table class="table table-striped table-hover text-center table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th (click)="sortProjectsBy('name')">
+                    Name <i class="fa-solid fa-sort"></i>
+                </th>
+                <th (click)="sortProjectsBy('description')">
+                    Description <i class="fa-solid fa-sort"></i>
+                </th>
+                <th (click)="sortProjectsBy('deadline')">
+                    Deadline <i class="fa-solid fa-sort"></i>
+                </th>
+                <th (click)="sortProjectsBy('deadline')">
+                    Company <i class="fa-solid fa-sort"></i>
+                </th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (project of projects | projectsFilter:filters; track $index) {
+            <tr>
+                <td>{{ project.name }}</td>
+                <td>{{ project.description }}</td>
+                <td>{{ project.deadline }}</td>
+                <td>{{ project.company?.name }}</td>
+                <td>
+                    <button class="btn btn-outline-danger btn-sm mx-2" (click)="onRemoveProject(project.id_project!)">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                    <button class="btn btn-outline-warning btn-sm"
+                        [routerLink]="['/projects/edit', project.id_project]">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </button>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
+}
+<!-- } -->
+
+<paginator [paginator]="paginator" [url]="'/projects/page'"></paginator>

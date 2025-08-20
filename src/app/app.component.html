@@ -1,0 +1,8 @@
+@if (!isCheckingAuth) {
+    @if (isLoggedIn) {
+        <app-home></app-home>
+    } @else {
+        <app-baselogin></app-baselogin>
+    }
+}
+

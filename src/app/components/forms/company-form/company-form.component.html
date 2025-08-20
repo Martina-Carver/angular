@@ -1,0 +1,92 @@
+<div class="card">
+    <div class="card-content">
+        <div class="card-header">
+            <h5 class="card-title">Company form</h5>
+        </div>
+        <div class="card-body">
+
+            <form (ngSubmit)="onSubmit(ngForm)" #ngForm="ngForm">
+
+                <div>
+                    <input type="file" class="file-upload" onchange="console.log(event.target.files)">
+                </div>
+
+                <div>
+                    <input placeholder="Name" name="name" [(ngModel)]="company.name" class="form-control my-2"
+                        #name="ngModel">
+
+                    @if (errors?.name) {
+                    <div class="text-danger">{{ errors.name }}</div>
+                    }
+
+                </div>
+                <div>
+                    <input placeholder="type" name="type" [(ngModel)]="company.type" class="form-control my-2"
+                        #lastname="ngModel"> <!-- required -->
+                    @if (errors?.type) {
+                    <div class="text-danger">{{ errors.type }}</div>
+                    }
+
+                </div>
+
+                <!-- Address Fields -->
+
+                <div>
+                    <input placeholder="Street" name="street" [(ngModel)]="company.address.street" class="form-control my-2"
+                        #street="ngModel"> <!-- required -->
+                    @if (errors?.street) {
+                    <div class="text-danger">{{ errors.street }}</div>
+                    }
+
+                </div>
+
+                <div>
+                    <input placeholder="City" name="city" [(ngModel)]="company.address.city" class="form-control my-2"
+                        #city="ngModel"> <!-- required -->
+                    @if (errors?.city) {
+                    <div class="text-danger">{{ errors.city }}</div>
+                    }
+
+                </div>
+                
+                <div>
+                    <input placeholder="State" name="state" [(ngModel)]="company.address.state" class="form-control my-2"
+                        #state="ngModel"> <!-- required -->
+                    @if (errors?.state) {
+                    <div class="text-danger">{{ errors.state }}</div>
+                    }
+
+                </div>
+
+                <div>
+                    <input placeholder="Country" name="country" [(ngModel)]="company.address.country" class="form-control my-2"
+                        #country="ngModel"> <!-- required -->
+                    @if (errors?.country) {
+                    <div class="text-danger">{{ errors.country }}</div>
+                    }
+                </div>
+                
+                <div>
+                    <input placeholder="Zip Code" name="zip" [(ngModel)]="company.address.postalCode" class="form-control my-2"
+                        #zip="ngModel"> <!-- required -->
+                    @if (errors?.zip) {
+                    <div class="text-danger">{{ errors.zip }}</div>
+                    }
+
+                </div>
+
+                <div>
+                    <button type="submit" class="btn btn-primary m-2"> <!-- [disabled]="userForm.invalid" -->
+                        Guardar
+                    </button>
+
+                    <button type="button" class="btn btn-secondary my-2" (click)="onClear(ngForm)">
+                        Clear
+                    </button>
+                </div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+            </form>
+        </div>
+
+    </div>
+</div>

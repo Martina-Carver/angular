@@ -1,0 +1,16 @@
+<div class="side-navbar" [class.open]="isSidebarOpen">
+    <button class="close-btn" (click)="toggleSidebar()"><i class="fa-solid fa-xmark"></i></button>
+    <ul class="sidenav-nav">
+        @for(item of menuItems(); track item.label){
+
+            <li class="nav-item">
+                <a class="nav-link active" [class.active]="rla.isActive" routerLinkActive ="selected-menu-item"
+                #rla="routerLinkActive" [routerLink]="[item.route]" [routerLinkActiveOptions]="item.route === '/employees' ? { exact: false } : { exact: item.route.includes('project') }">
+                    <i class="{{item.icon}} sidenav-link-icon"></i> 
+                    
+                    <span class="sidenav-link-text">{{item.label}}</span>
+                </a>
+            </li>
+        }  
+    </ul>
+</div>

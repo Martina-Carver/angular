@@ -1,0 +1,10 @@
+<div class="main-contentNavbar" [class.shifted]="isSidebarOpen">
+    <navbar [projects]="projects" [paginator]="paginator" (toggleSidebarEvent)="toggleSidebar()"></navbar>
+</div>
+<sidenav [isSidebarOpen]="isSidebarOpen" (sidebarToggled)="onSidebarToggled($event)"></sidenav>
+<div class="main-content container-fluid text-center my-3" [class.shifted]="isSidebarOpen">
+    <router-outlet></router-outlet>
+</div>
+<div class="footer" [class.shifted]="isSidebarOpen">
+    <footer></footer>
+</div>

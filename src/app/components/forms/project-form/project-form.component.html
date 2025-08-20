@@ -1,0 +1,99 @@
+<div class="container">
+    <div class="card">
+        <div class="card-content">
+            <div class="card-header text-bg-dark">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="card-title flex-grow-1">{{(project.id_project != null) ? "Editar Usuario" :
+                        "Crear Usuario"}}</h5>
+                    <button class="close-btn" [routerLink]="['/projects']"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+            <div class="card-body">
+                <form (submit)="onSubmit(projectForm)" #projectForm="ngForm">
+                    <div>
+                        <input type="text" placeholder="Nombre" name="name" [(ngModel)]="project.name"
+                            class="form-control my-3" #name="ngModel" required minlength="3"
+                            pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑçÇ0-9 ]*$">
+                        @if(name.invalid && (name.dirty || name.touched)){
+                        @if(name.errors!["required"]){
+                        <div class="alert alert-danger text-danger">
+                            Nombre requerido
+                        </div>
+                        }
+                        @if (name.errors!["minlength"]) {
+                        <div class="alert alert-danger text-danger">
+                            El nombre debe tener al menos 3 caracteres
+                        </div>
+                        }
+                        @if(name.errors!["pattern"] && !name.errors!["minlength"]){
+                        <div class="alert alert-danger text-danger">
+                            El nombre solo puede contener letras y números
+                        </div>
+                        }
+                        }
+                        <input type="date" placeholder="Fecha Límite" name="deadline" [(ngModel)]="project.deadline"
+                            class="form-control my-3" #deadline="ngModel" [min]="today" required>
+                        @if(deadline.invalid && (deadline.dirty || deadline.touched)){
+                        @if(deadline.errors!["required"]){
+                        <div class="alert alert-danger text-danger">
+                            Deadline requerida
+                        </div>
+                        }
+                        @if(deadline >= deadline.errors!["min"]){
+                        <div class="alert alert-danger text-danger">
+                            Pon una fecha válida
+                        </div>
+                        }
+                        }
+                        <input type="text" placeholder="Descripcion" name="description"
+                            [(ngModel)]="project.description" class="form-control my-3" #description="ngModel" required
+                            pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑçÇ0-9 ]*$">
+                        @if(description.invalid && (description.dirty || description.touched)){
+                        @if(description.errors!["required"]){
+                        <div class="alert alert-danger text-danger">
+                            Descripción requerida
+                        </div>
+                        }
+                        @if(description.errors!["pattern"]){
+                        <div class="alert alert-danger text-danger">
+                            La descripción solo puede contener letras y números
+                        </div>
+                        }
+                        }
+                        <select id="company_id" class="form-control my-3" [(ngModel)]="project.company_id"
+                            name="company_id" #copmany_id="ngModel" required>
+                            <option disabled selected>Seleccionar empresa</option>
+                            @for (company of companies; track $index) {
+                            <option [value]="company.id">{{company.name}}</option>
+                            }
+                        </select>
+                        @if(copmany_id.invalid && (copmany_id.dirty || copmany_id.touched)){
+                        @if(copmany_id.errors!["required"]){
+                        <div class="alert alert-danger text-danger">
+                            Company requerida
+                        </div>
+                        }
+                        }
+                    </div>
+                    <div>
+                        @if(name.invalid || deadline.invalid || description.invalid || copmany_id.invalid){
+                        <button disabled type="submit" class="btn btn-outline-dark mx-2 w-25">{{(project.id_project !=
+                            null) ?
+                            "Editar"
+                            :
+                            "Crear"}} <i class="fa-solid fa-bookmark"></i></button>
+                        }@else {
+                        <button type="submit" class="btn btn-outline-dark mx-2 w-25">{{(project.id_project != null) ?
+                            "Editar"
+                            :
+                            "Crear"}} <i class="fa-solid fa-bookmark"></i></button>
+
+                        }
+                        <button [routerLink]="['/projects']" class="btn btn-outline-dark mx-2 w-25">Cancelar <i
+                                class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

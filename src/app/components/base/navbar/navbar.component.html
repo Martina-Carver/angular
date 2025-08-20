@@ -1,0 +1,16 @@
+<nav class="navbar bg-dark border-bottom border-body" data-bs-theme="dark">
+
+    <a class="navbar-brand" (click)="toggleSidebar()">
+        <span class="carver-text" style="margin-left:2rem;">
+            CARVER
+        </span>
+    </a>
+   
+    <div class="btn-group mx-4">
+        <button type="button" class="btn btn-secondary dropdown-toggle border-0 bg-transparent" data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="fa-solid fa-user mx-2"></i></button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><button class="dropdown-item" type="button" (click)="logout()">Cerrar sesión</button></li>
+        </ul>
+      </div>
+</nav>

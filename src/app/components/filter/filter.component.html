@@ -1,0 +1,54 @@
+<p class="d-inline-flex gap-1">
+    <button class="btn btn-dark" type="button" (click)="toggleCollapse()">
+        <i class="fa-solid fa-filter"></i> {{(isCollapsed == false) ? "Ver Filtros" : "Ocultar Filtros"}}
+    </button>
+</p>
+<div class="filter-container justify-content-center" #filterContainer>
+    <div class="row d-flex justify-content-center my-1">
+        <div class="col-md-5 input-group w-filter">
+            <input type="text" class="form-control" placeholder="Buscar por nombre ..." [(ngModel)]="filters.name"
+                (input)="applyFilters()">
+            <button class="input-group-text" (click)="clearFilter('name')"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="col-md-5 input-group w-filter">
+            <input type="text" class="form-control" placeholder="Buscar por descripción ..."
+                [(ngModel)]="filters.description" (input)="applyFilters()">
+            <button class="input-group-text" (click)="clearFilter('description')"><i
+                    class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="col-md-5 input-group w-filter">
+            <select class="form-control" [(ngModel)]="filters.company_id" (change)="applyFilters()">
+                <option value="" disabled>Seleccionar empresa</option>
+                @for (company of companies; track $index) {
+                <option [value]="company.id">{{company.name}}</option>
+                }
+            </select>
+            <button class="input-group-text" (click)="clearFilter('company_id')"><i
+                    class="fa-solid fa-xmark"></i></button>
+        </div>
+
+    </div>
+
+    <div class="row d-flex justify-content-end my-md-3">
+        <div class="col-md-3 input-group w-filter">
+            <span class="input-group-text">Fecha Inicial</span>
+            <input type="date" class="form-control" placeholder="Buscar por fecha" [(ngModel)]="filters.deadlineInitial"
+                (input)="applyFilters()">
+            <button class="input-group-text" (click)="clearFilter('deadlineInitial')"><i
+                    class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="col-md-3 input-group w-filter">
+            <span class="input-group-text">Fecha Final</span>
+            <input type="date" class="form-control" placeholder="Buscar por fecha" [(ngModel)]="filters.deadlineFinal"
+                (input)="applyFilters()">
+            <button class="input-group-text" (click)="clearFilter('deadlineFinal')"><i
+                    class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="col-md-1 input-group w-filter d-flex justify-content-md-start justify-content-center">
+            <button class="btn btn-outline-dark" (click)="applyFilters()"><i class="fa-solid fa-magnifying-glass"></i>
+                Aplicar</button>
+            <button (click)="clearAllFilters()" class="btn btn-outline-dark"><i class="fa-solid fa-trash"></i>
+                Limpiar</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,13 @@
+.w-sel {
+    width: 15%;
+    height: 69%;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .w-sel {
+        width: 10%;
+        height: 100%;
+    }
+}
